@@ -1,0 +1,46 @@
+---
+import config from '../../site.json';
+const services = config.services;
+
+const serviceIcons: Record<string, string> = {
+  "Fresh Cut": "M14.121 14.121A3 3 0 109.879 9.879a3 3 0 004.242 4.242zm0 0L21 21",
+  "Line Up": "M4 6h16M4 12h8",
+  "Braids": "M13 10V3L4 14h7v7l9-11h-7z",
+  "Color Treatment": "M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01",
+  "Hot Towel Shave": "M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z",
+  "Wash & Style": "M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+};
+---
+<section id="services" class="py-24 px-6 lg:px-12">
+  <div class="container mx-auto">
+    <div class="text-center mb-16 fade-in-up">
+      <span class="badge badge-outline border-accent text-accent text-xs tracking-widest uppercase mb-4">What We Offer</span>
+      <h2 class="text-4xl md:text-5xl font-heading font-bold">Our Services</h2>
+      <p class="text-base-content/60 mt-4 max-w-md mx-auto">Expert services for every style, every texture, every vibe.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+      {services.map((service) => (
+        <div class="card bg-base-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="card-body">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={serviceIcons[service.name] || "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"} />
+                </svg>
+              </div>
+              <div>
+                <h3 class="card-title text-lg font-heading">{service.name}</h3>
+              </div>
+            </div>
+            <p class="text-base-content/60 text-sm">{service.description}</p>
+            <div class="card-actions justify-between items-center mt-4">
+              <span class="text-2xl font-heading font-bold text-accent">${service.price}</span>
+              <a href="#booking" class="btn btn-accent btn-sm">Book</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

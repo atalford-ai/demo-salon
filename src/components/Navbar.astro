@@ -1,0 +1,43 @@
+---
+import config from '../../site.json';
+---
+<header class="navbar bg-base-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-base-300/50">
+  <div class="navbar-start">
+    <a href="/" class="btn btn-ghost text-xl font-heading font-bold tracking-tight">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="text-primary">Crown</span>&nbsp;& Glory
+    </a>
+  </div>
+
+  <nav class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1 gap-1">
+      <li><a href="#services" class="font-medium">Services</a></li>
+      <li><a href="#team" class="font-medium">Our Team</a></li>
+      <li><a href="#gallery" class="font-medium">Gallery</a></li>
+      <li><a href="#booking" class="font-medium">Book Now</a></li>
+      <li><a href="#contact" class="font-medium">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="navbar-end gap-2">
+    <a href="#booking" class="btn btn-primary btn-sm hidden sm:inline-flex">Book Appointment</a>
+
+    <!-- Mobile menu -->
+    <div class="dropdown dropdown-end lg:hidden">
+      <label tabindex="0" class="btn btn-ghost btn-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+        </svg>
+      </label>
+      <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg bg-base-200 rounded-box w-52">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

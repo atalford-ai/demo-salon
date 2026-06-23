@@ -1,0 +1,84 @@
+---
+import config from '../../site.json';
+const services = config.services;
+const team = config.team;
+---
+<section id="booking" class="py-24 px-6 lg:px-12 bg-base-200/50">
+  <div class="container mx-auto max-w-3xl">
+    <div class="text-center mb-16 fade-in-up">
+      <span class="badge badge-outline border-accent text-accent text-xs tracking-widest uppercase mb-4">Reserve Your Spot</span>
+      <h2 class="text-4xl md:text-5xl font-heading font-bold">Book an Appointment</h2>
+      <p class="text-base-content/60 mt-4 max-w-md mx-auto">Pick your service, choose your stylist, and lock in your time.</p>
+    </div>
+
+    <div class="card bg-base-200 shadow-xl fade-in-up" style="animation-delay: 0.2s;">
+      <div class="card-body">
+        <form class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="label text-sm font-medium">Full Name</label>
+              <input type="text" placeholder="Your name" class="input input-bordered w-full bg-base-100 focus:border-accent" />
+            </div>
+            <div>
+              <label class="label text-sm font-medium">Phone</label>
+              <input type="tel" placeholder="(555) 000-0000" class="input input-bordered w-full bg-base-100 focus:border-accent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="label text-sm font-medium">Email</label>
+            <input type="email" placeholder="you@email.com" class="input input-bordered w-full bg-base-100 focus:border-accent" />
+          </div>
+
+          <div>
+            <label class="label text-sm font-medium">Service</label>
+            <select class="select select-bordered w-full bg-base-100 focus:border-accent">
+              <option disabled selected>Choose a service</option>
+              {services.map((s) => (
+                <option value={s.name}>{s.name} — ${s.price}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="label text-sm font-medium">Preferred Date</label>
+              <input type="date" class="input input-bordered w-full bg-base-100 focus:border-accent" />
+            </div>
+            <div>
+              <label class="label text-sm font-medium">Preferred Time</label>
+              <select class="select select-bordered w-full bg-base-100 focus:border-accent">
+                <option disabled selected>Select a time</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="label text-sm font-medium">Preferred Stylist</label>
+            <select class="select select-bordered w-full bg-base-100 focus:border-accent">
+              <option disabled selected>No preference</option>
+              {team.map((t) => (
+                <option value={t.name}>{t.name} — {t.specialty}</option>
+              ))}
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-accent w-full btn-lg">
+            Book Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
