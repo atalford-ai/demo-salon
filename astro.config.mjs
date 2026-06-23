@@ -5,8 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://altitudz.com',
-  base: '/demo-salon',
+  site: 'https://demo-salon.altitudz.com',
   vite: {
     plugins: [tailwindcss()]
   }
