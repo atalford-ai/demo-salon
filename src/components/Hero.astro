@@ -1,42 +1,48 @@
 ---
 import config from '../../site.json';
 ---
-<section class="min-h-[90vh] flex items-center pt-16">
-  <div class="container mx-auto px-6 lg:px-12">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
-      <!-- Left: Text -->
-      <div class="fade-in-up">
-        <span class="badge badge-outline border-primary text-primary text-xs tracking-widest uppercase mb-4">Premium Salon & Barbershop</span>
-        <h1 class="text-5xl md:text-7xl font-heading font-bold leading-tight mb-6">
-          Where Style Meets<span class="text-primary"> Soul.</span>
-        </h1>
-        <p class="text-lg text-base-content/70 max-w-md mb-8">
-          {config.description}
-        </p>
-        <div class="flex gap-4">
-          <a href="#booking" class="btn btn-primary btn-lg px-8">
-            Book Your Experience
-          </a>
-          <a href="#services" class="btn btn-outline btn-lg px-8">
-            Our Services
-          </a>
-        </div>
-      </div>
+<section class="relative min-h-[90vh] flex items-center justify-center pt-16">
+  <!-- Full-width background image with dark overlay -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1600&h=900&fit=crop"
+      alt="Salon interior"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-base-100/75 backdrop-blur-sm"></div>
+  </div>
 
-      <!-- Right: Salon image -->
-      <div class="fade-in-up relative" style="animation-delay: 0.3s;">
-        <div class="relative aspect-square max-w-lg mx-auto">
-          <!-- Accent glow behind image -->
-          <div class="absolute inset-0 bg-primary/10 rounded-3xl blur-3xl"></div>
-          <div class="relative bg-base-200 rounded-3xl overflow-hidden aspect-square border border-base-300/50">
-            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&h=800&fit=crop" alt="Salon interior" class="w-full h-full object-cover" />
-          </div>
-          <!-- Floating badge -->
-          <div class="absolute -bottom-4 -left-4 bg-base-200 border border-base-300/50 rounded-2xl p-4 shadow-xl">
-            <p class="text-xs text-base-content/60 uppercase tracking-wider">Services from</p>
-            <p class="text-2xl font-heading font-bold text-primary">$20</p>
-          </div>
-        </div>
+  <!-- Centered content on top -->
+  <div class="relative z-10 text-center px-6 max-w-3xl mx-auto fade-in-up">
+    <span class="badge badge-primary badge-lg text-xs tracking-widest uppercase mb-6">Premium Salon & Barbershop</span>
+    <h1 class="text-5xl md:text-7xl font-heading font-bold leading-tight mb-6">
+      Where Style Meets<span class="text-primary"> Soul.</span>
+    </h1>
+    <p class="text-lg text-base-content/70 max-w-lg mx-auto mb-10">
+      {config.description}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#booking" class="btn btn-primary btn-lg px-10 shadow-lg">
+        Book Your Experience
+      </a>
+      <a href="#services" class="btn btn-ghost btn-lg px-10 border border-base-content/20">
+        Our Services
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="mt-16 flex flex-wrap justify-center gap-8">
+      <div class="stat place-items-center p-0">
+        <div class="stat-value text-primary text-3xl">6+</div>
+        <div class="stat-desc text-base-content/60">Services</div>
+      </div>
+      <div class="stat place-items-center p-0">
+        <div class="stat-value text-primary text-3xl">4</div>
+        <div class="stat-desc text-base-content/60">Expert Stylists</div>
+      </div>
+      <div class="stat place-items-center p-0">
+        <div class="stat-value text-primary text-3xl">$20</div>
+        <div class="stat-desc text-base-content/60">Starting From</div>
       </div>
     </div>
   </div>
